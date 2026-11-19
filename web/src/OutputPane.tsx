@@ -1,19 +1,38 @@
+import type { CompileResult, CompilerStatus } from "./types";
+
 interface OutputPaneProps {
-    source: string;
+    status: CompilerStatus;
+    result: CompileResult | null;
 }
 
-function OutputPane({ source }: OutputPaneProps) {
-    const lines = source.split("\n").length;
-    const characters = source.length;
-    
+function OutputPane({ status, result }: OutputPaneProps) {
+    let content;
+    if (status === "loading") {
+        content = <p>Loading compiler...</p>;
+    } else if (status === "failed") {
+        content = <p>Failed to load compiler. The browser console has details.</p>;
+    } else if (result === null) {
+        content = <p>Compiling...</p>;
+    } else {
+        content = (
+            <>
+                <p>
+                    {result.tokens.length} tokens, {result.errors.length} errors, {" "}
+                    {result.warnings.length} warnings
+                </p>
+                <pre className="output">{JSON.stringify(result, null, 2)}</pre>
+            </>
+        );
+    }
+
     return (
         <section className="pane">
             <h2>Output</h2>
-            <p>
-                {lines} lines, {characters} characters
-            </p>
+            {content}
         </section>
     );
 }
+
+
 
 export default OutputPane;
