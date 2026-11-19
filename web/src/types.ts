@@ -33,3 +33,10 @@ export interface CompileResult {
     ir: string | null;
     dot: string | null;
 }
+
+export type CompilerStatus = "loading" | "ready" | "failed";
+
+export type WorkerReply =
+    | { type: "ready" }
+    | { type: "result"; json: string }
+    | { type: "failed"; message: string };

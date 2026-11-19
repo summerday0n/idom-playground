@@ -35,3 +35,11 @@
   font-size: 14px;
   resize: none;
 }
+
+.output {
+  flex: 1;
+  margin: 0;
+  overflow: auto;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+}
