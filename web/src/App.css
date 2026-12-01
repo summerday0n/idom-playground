@@ -31,9 +31,8 @@
 
 .editor {
   flex: 1;
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 14px;
-  resize: none;
+  min-height: 0;
+  border: 1px solid #ccc;
 }
 
 .output {
@@ -42,4 +41,34 @@
   overflow: auto;
   font-family: ui-monospace, Menlo, monospace;
   font-size: 12px;
+}
+
+.tok-keyword {
+  color: #a626a4;
+  font-weight: 600;
+}
+
+.tok-builtin {
+  color: #0184bc;
+}
+
+.tok-identifier {
+  color: #383a42;
+}
+
+.tok-number {
+  color: #986801;
+}
+
+.tok-operator {
+  color: #c18401;
+}
+
+.tok-punctuation {
+  color: #696c77;
+}
+
+.tok-invalid {
+  color: #e45649;
+  background: #fde2e1;
 }

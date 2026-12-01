@@ -28,5 +28,5 @@ compilerReady.then(
 
 self.onmessage = async (event: MessageEvent<string>) => {
     const compile = await compilerReady;
-    reply({ type: "result", json: compile(event.data) });
+    reply({ type: "result", source: event.data, json: compile(event.data) });
 };
