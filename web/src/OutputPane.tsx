@@ -15,19 +15,27 @@ function OutputPane({ status, result }: OutputPaneProps) {
         content = <p>Compiling...</p>;
     } else {
         content = (
-            <>
-                <p>
-                    {result.tokens.length} tokens, {result.errors.length} errors, {" "}
-                    {result.warnings.length} warnings
-                </p>
-                <pre className="output">{JSON.stringify(result, null, 2)}</pre>
-            </>
+        <>
+            <p>
+            {result.tokens.length} tokens, {result.errors.length} errors,{" "}
+            {result.warnings.length} warnings
+            </p>
+            <ul className="warnings">
+            {result.warnings.map((warning, index) => (
+                <li key={index}>{warning.message}</li>
+            ))}
+            </ul>
+            <details>
+            <summary>JSON</summary>
+            <pre className="output">{JSON.stringify(result, null, 2)}</pre>
+            </details>
+        </>
         );
     }
 
     return (
-        <section className="pane">
-            <h2>Output</h2>
+        <section className="pane output-pane">
+            <h2>Compiler</h2>
             {content}
         </section>
     );
