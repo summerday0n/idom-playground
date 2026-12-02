@@ -38,5 +38,10 @@ export type CompilerStatus = "loading" | "ready" | "failed";
 
 export type WorkerReply =
     | { type: "ready" }
-    | { type: "result"; json: string }
+    | { type: "result"; source: string; json: string }
     | { type: "failed"; message: string };
+
+export interface Compiled {
+    source: string;
+    result: CompileResult;
+}

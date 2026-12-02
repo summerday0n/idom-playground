@@ -1,22 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import EditorPane from "./EditorPane"
 import OutputPane from "./OutputPane"
-import type { CompileResult, CompilerStatus, WorkerReply } from "./types"
+import type { CompileResult, Compiled, CompilerStatus, WorkerReply } from "./types"
 import './App.css'
-
-const SAMPLE = `main
-var a,b;
-{
-  let a <- call InputNum();
-  let b <- a + 1;
-  call OutputNum(b)
-}.
-`;
+import { SAMPLE } from "./sample"
 
 function App() {
   const [source, setSource] = useState(SAMPLE);
   const [status, setStatus] = useState<CompilerStatus>("loading");
-  const [result, setResult] = useState<CompileResult | null>(null);
+  const [compiled, setCompiled] = useState<Compiled | null>(null);
   const workerRef = useRef<Worker | null>(null);
 
   useEffect(() => {
@@ -31,7 +23,7 @@ function App() {
         console.error("Compiler failed to load:", reply.message);
         setStatus("failed");
       } else {
-        setResult(JSON.parse(reply.json) as CompileResult);
+        setCompiled({ source: reply.source, result: JSON.parse(reply.json) as CompileResult });
       }
     };
     workerRef.current = worker;
@@ -48,8 +40,8 @@ function App() {
       <header className="header">
         <h1>idom Playground</h1>
       </header>
-      <EditorPane source={source} onChange={setSource} />
-      <OutputPane status={status} result={result} />
+      <EditorPane compiled={compiled} onChange={setSource} />
+      <OutputPane status={status} result={compiled?.result ?? null} />
     </div>
   );
 }
