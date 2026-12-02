@@ -124,7 +124,7 @@ function EditorPane({ compiled, onChange }: EditorPaneProps) {
   }, [compiled]);
 
   return (
-    <section className="pane">
+    <section className="pane editor-pane">
       <h2>Code</h2>
       <div className="editor" ref={containerRef} />
     </section>

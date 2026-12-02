@@ -1,12 +1,16 @@
 .app {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "editor graph"
+    "editor output";
   height: 100vh;
 }
 
 .header {
-  grid-column: 1 / -1;
+  grid-area: header;
   padding: 8px 16px;
   border-bottom: 1px solid #ccc;
 }
@@ -29,16 +33,63 @@
   font-size: 1rem;
 }
 
+.editor-pane {
+  grid-area: editor;
+}
+
+.graph-pane {
+  grid-area: graph;
+}
+
+.output-pane {
+  grid-area: output;
+  max-height: 35vh;
+  overflow: auto;
+  border-top: 1px solid #ccc;
+}
+
 .editor {
   flex: 1;
   min-height: 0;
   border: 1px solid #ccc;
 }
 
-.output {
+.graph-view {
+  position: relative;
   flex: 1;
-  margin: 0;
+  min-height: 0;
   overflow: auto;
+  cursor: grab;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.graph-view:active {
+  cursor: grabbing;
+}
+
+.graph-view.stale {
+  opacity: 0.35;
+}
+
+.graph-canvas {
+  margin: 0 auto;
+}
+
+.graph-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.warnings {
+  margin: 0 0 8px;
+  padding-left: 20px;
+  color: #986801;
+}
+
+.output {
+  margin: 0;
   font-family: ui-monospace, Menlo, monospace;
   font-size: 12px;
 }
